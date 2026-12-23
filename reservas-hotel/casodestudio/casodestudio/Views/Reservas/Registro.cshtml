@@ -1,0 +1,65 @@
+﻿@model casodestudio.Models.Reserva
+@{
+    ViewBag.Title = "Registrar reserva";
+}
+
+<h2 class="mt-4 mb-3">Registrar reserva</h2>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Mensaje"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+}
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger" role="alert">@ViewBag.Error</div>
+}
+
+<div class="row">
+    <div class="col-lg-6">
+        @using (Html.BeginForm("Registro", "Reservas", FormMethod.Post, new { novalidate = "novalidate" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(false, "Por favor corrija los siguientes errores:", new { @class = "alert alert-danger" })
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.NumeroHabitacion, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.NumeroHabitacion, new { @class = "form-control", maxlength = "10", placeholder = "Ej: 101" })
+                @Html.ValidationMessageFor(m => m.NumeroHabitacion, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.MontoTotal, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.MontoTotal, new { @class = "form-control", type = "number", placeholder = "Ej: 75000.00", data_val_number = "El monto total debe ser un valor numérico." })
+                @Html.ValidationMessageFor(m => m.MontoTotal, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.TipoHabitacion, new { @class = "form-label" })
+                @Html.DropDownListFor(m => m.TipoHabitacion, (SelectList)ViewBag.Tipos, "-- Seleccione un tipo --", new { @class = "form-select", data_val_number = "El tipo de habitación seleccionado no es válido." })
+                @Html.ValidationMessageFor(m => m.TipoHabitacion, "", new { @class = "text-danger" })
+            </div>
+
+            <button type="submit" class="btn btn-primary">Registrar</button>
+            @Html.ActionLink("Ver reservas", "Consulta", "Reservas", null, new { @class = "btn btn-outline-secondary ms-2" })
+        }
+    </div>
+</div>
+
+@section scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        // Mensajes por defecto de jQuery Validation en español
+        $.extend($.validator.messages, {
+            required: "Este campo es obligatorio.",
+            number: "Ingrese un número válido.",
+            step: "Ingrese un número válido.",
+            min: $.validator.format("Ingrese un valor mayor o igual a {0}."),
+            max: $.validator.format("Ingrese un valor menor o igual a {0}."),
+            maxlength: $.validator.format("Ingrese como máximo {0} caracteres.")
+        });
+    </script>
+}

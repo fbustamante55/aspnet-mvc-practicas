@@ -1,0 +1,28 @@
+﻿@{
+    ViewBag.Title = "Inicio";
+}
+
+<main>
+    <section class="row mb-4">
+        <h1>Bienvenido</h1>
+        <p class="lead">Desde aquí puede registrar clientes, registrar sus mascotas y consultar todas las mascotas registradas.</p>
+    </section>
+
+    <div class="row">
+        <section class="col-md-4 mb-3">
+            <h2>Clientes</h2>
+            <p>Registre un cliente con su cédula, nombre y correo electrónico.</p>
+            <p>@Html.ActionLink("Registrar cliente", "Registro", "Clientes", null, new { @class = "btn btn-primary" })</p>
+        </section>
+        <section class="col-md-4 mb-3">
+            <h2>Mascotas</h2>
+            <p>Registre una mascota y asígnela a un cliente. Máximo 2 mascotas de la misma especie.</p>
+            <p>@Html.ActionLink("Registrar mascota", "Registro", "Mascotas", null, new { @class = "btn btn-primary" })</p>
+        </section>
+        <section class="col-md-4 mb-3">
+            <h2>Consulta</h2>
+            <p>Vea todas las mascotas registradas junto con los datos de su dueño.</p>
+            <p>@Html.ActionLink("Consultar mascotas", "Consulta", "Mascotas", null, new { @class = "btn btn-outline-dark" })</p>
+        </section>
+    </div>
+</main>
